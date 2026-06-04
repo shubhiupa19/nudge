@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nudge</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ── Main view ────────────────────────────────────────────────────── -->
+      <div id="main-view" class="view active">
+        <header class="drag-region">
+          <h1 class="app-name"><em>nudge</em></h1>
+          <div class="header-actions no-drag">
+            <button class="icon-btn" id="refresh-btn" title="Refresh">⟳</button>
+            <button class="icon-btn" id="settings-btn" title="Settings">
+              ⚙
+            </button>
+            <button class="icon-btn btn-close" id="close-btn" title="Close">
+              ✕
+            </button>
+          </div>
+        </header>
+
+        <div id="banners"></div>
+
+        <p id="msg-count" class="count-label">loading…</p>
+
+        <div id="messages-list" class="messages-list"></div>
+
+        <footer class="privacy-footer">
+          nudge is privacy first. everything stays on your device.
+        </footer>
+      </div>
+
+      <!-- ── Settings view ────────────────────────────────────────────────── -->
+      <div id="settings-view" class="view">
+        <header class="drag-region settings-header">
+          <button class="icon-btn no-drag" id="back-btn" title="Back">←</button>
+          <span class="settings-title">Settings</span>
+          <button
+            class="icon-btn btn-close no-drag"
+            id="settings-close-btn"
+            title="Close"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="settings-body">
+          <div class="settings-section">
+            <label class="settings-label" for="poll-interval"
+              >Poll Interval</label
+            >
+            <select id="poll-interval" class="settings-select">
+              <option value="5">Every 5 min</option>
+              <option value="15">Every 15 min</option>
+              <option value="30">Every 30 min</option>
+              <option value="60">Every hour</option>
+            </select>
+          </div>
+
+          <div class="settings-section">
+            <label class="settings-label" for="reply-threshold"
+              >Reply Threshold</label
+            >
+            <select id="reply-threshold" class="settings-select">
+              <option value="1">After 1 min</option>
+              <option value="5">After 5 min</option>
+              <option value="15">After 15 min</option>
+              <option value="30">After 30 min</option>
+            </select>
+          </div>
+
+          <div class="settings-section">
+            <label class="settings-label" for="blocked-contacts"
+              >Blocked Contacts</label
+            >
+            <p class="settings-hint">One phone number or email per line</p>
+            <textarea
+              id="blocked-contacts"
+              class="settings-textarea"
+              rows="4"
+              placeholder="+15551234567&#10;friend@example.com"
+            ></textarea>
+          </div>
+
+          <button id="save-settings-btn" class="save-btn">Save Settings</button>
+
+          <div class="about-section">
+            <p class="about-title">About Nudge</p>
+            <p class="about-text">
+              v0.1.0 · Everything stays on your device.<br />
+              No data ever leaves your Mac.<br />
+              Powered by <span id="about-backend">local AI</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Toast ─────────────────────────────────────────────────────────── -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
